@@ -1,6 +1,9 @@
 import 'package:epathosoft/core/constant/app_colors.dart';
 import 'package:epathosoft/core/constant/app_textstyle.dart';
+import 'package:epathosoft/core/widgets/drawer_widget.dart';
+import 'package:epathosoft/module/home_screen/view/cart_screen.dart';
 import 'package:epathosoft/module/home_screen/widgets/book_card.dart';
+import 'package:epathosoft/module/home_screen/widgets/indivisul_test_card.dart';
 import 'package:epathosoft/module/home_screen/widgets/loooking_card.dart';
 import 'package:flutter/material.dart';
 
@@ -17,7 +20,7 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      drawer: Column(children: []),
+drawer: const DrawerWidget(),
       backgroundColor: AppColors.bgcolor,
 
       appBar: AppBar(
@@ -38,11 +41,18 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
           ],
         ),
-        actions: const [
-          Icon(Icons.notifications_outlined, color: AppColors.iconClr),
-          SizedBox(width: 16),
-          Icon(Icons.shopping_cart_outlined, color: AppColors.iconClr),
-          SizedBox(width: 16),
+        actions: [
+          const Icon(Icons.notifications_outlined, color: AppColors.iconClr),
+          const SizedBox(width: 16),
+IconButton(
+  icon:  Icon(Icons.shopping_cart_outlined,color: AppColors.iconClr),
+  onPressed: () {
+    Navigator.push(
+      context,
+       MaterialPageRoute(builder: (_) => const CartScreen()),
+    );
+  },
+),          const SizedBox(width: 16),
         ],
       ),
 
@@ -136,7 +146,7 @@ class _HomeScreenState extends State<HomeScreen> {
               const SizedBox(height: 20),
 
               const SizedBox(height: 6),
-              Text("What Are You Looking For", style: AppTextstyle.black18bold),
+              Text("Popular Health Packages", style: AppTextstyle.black18bold),
               const SizedBox(height: 6),
               Row(
                 children: [
@@ -183,6 +193,55 @@ class _HomeScreenState extends State<HomeScreen> {
                     ],
                   ),
                 ),
+              ),
+              Container(
+                height: 46,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(100),
+                  color: AppColors.cardColor.withOpacity(0.3),
+                ),
+                child: Center(
+                  child: Text(
+                    "View All Packages",
+                    style: AppTextstyle.black20bold,
+                  ),
+                ),
+              ),
+              const SizedBox(height: 12),
+              Text("Indivisul Test", style: AppTextstyle.black18bold),
+              const SizedBox(height: 6),
+              Row(
+                children: [
+                  Text("Choose By:  ", style: AppTextstyle.black700f16),
+                  Text("Conditions  ", style: AppTextstyle.grey14),
+                  Text("Lifestyle Disorders  ", style: AppTextstyle.grey14),
+                  Text("Specialized", style: AppTextstyle.grey14),
+                ],
+              ),
+              SizedBox(height: 12),
+              SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                child: Row(
+                  children: [IndivisulTestCard(
+                    maintext: "114g fish IGH gain fdsh fj",
+                    pricetext: "5500",
+                  ),
+                  SizedBox(width: 12,),
+                   IndivisulTestCard(
+                maintext: "114g fish IGH gain fdsh fj",
+                pricetext: "5500",
+              ),
+                                SizedBox(width: 12,),
+                   IndivisulTestCard(
+                maintext: "114g fish IGH gain fdsh fj",
+                pricetext: "5500",
+              ),
+                                SizedBox(width: 12,),
+                   IndivisulTestCard(
+                maintext: "114g fish IGH gain fdsh fj",
+                pricetext: "5500",
+              ),
+               ] ),
               ),
             ],
           ),
